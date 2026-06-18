@@ -1,0 +1,28 @@
+id: trialnet_file_image
+label: 'TrialNet image files'
+migration_group: trialnet
+
+source:
+  plugin: trialnet_image_file
+  key: migrate
+
+process:
+  filename: filename
+  filemime: filemime
+  filesize: filesize
+  status: status
+  created: created
+  changed: changed
+
+  # Copy the physical file from source-files into Drupal public files.
+  uri:
+    plugin: file_copy
+    source:
+      - source_full_path
+      - destination_uri
+    file_exists: rename
+
+destination:
+  plugin: 'entity:file'
+
+migration_dependencies: {}

@@ -1,0 +1,7 @@
+id: trialnet
+label: TrialNet migrations
+description: Migration group for TrialNet Drupal 11 rebuild spike migrations.
+source_type: Drupal 9 database
+shared_configuration:
+  source:
+    key: migrate

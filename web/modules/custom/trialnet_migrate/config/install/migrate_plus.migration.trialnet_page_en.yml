@@ -1,0 +1,34 @@
+id: trialnet_page_en
+label: 'TrialNet Page nodes - English'
+migration_group: trialnet
+
+source:
+  plugin: trialnet_page
+  key: migrate
+  langcode: en
+
+process:
+  type:
+    plugin: default_value
+    default_value: page
+
+  langcode: langcode
+  title: title
+  status: status
+  created: created
+  changed: changed
+
+  body/value: body_value
+  body/summary: body_summary
+  body/format:
+    plugin: default_value
+    default_value: basic_html
+
+  field_teaser_title: field_teaser_title_value
+  field_teaser_summary: field_teaser_summary_value
+  field_teaser_more_link_text: field_teaser_more_link__value
+
+destination:
+  plugin: 'entity:node'
+
+migration_dependencies: {}

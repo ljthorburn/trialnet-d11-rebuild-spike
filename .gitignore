@@ -1,0 +1,34 @@
+# Dependencies / generated Composer files
+/vendor/
+
+# Drupal downloaded/generated code
+/web/core/
+/web/modules/contrib/
+/web/themes/contrib/
+/web/profiles/contrib/
+/web/sites/default/files/
+
+# Local Drupal settings
+/web/sites/default/settings.php
+/web/sites/default/services.yml
+
+# TrialNet source files copied locally for migration testing
+/source-files/
+
+# Database dumps / archives
+*.sql
+*.sql.gz
+*.tar
+*.tar.gz
+*.zip
+*:Zone.Identifier
+
+# Docker/local overrides
+.env
+docker-compose.override.yml
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

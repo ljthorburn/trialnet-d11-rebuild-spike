@@ -1,0 +1,34 @@
+id: trialnet_media_image
+label: 'TrialNet image media entities'
+migration_group: trialnet
+
+source:
+  plugin: trialnet_image_file
+  key: migrate
+
+process:
+  bundle:
+    plugin: default_value
+    default_value: image
+
+  name: filename
+
+  status: status
+  created: created
+  changed: changed
+
+  field_media_image/target_id:
+    plugin: migration_lookup
+    migration: trialnet_file_image
+    source: fid
+    no_stub: true
+
+  field_media_image/alt: filename
+  field_media_image/title: filename
+
+destination:
+  plugin: 'entity:media'
+
+migration_dependencies:
+  required:
+    - trialnet_file_image

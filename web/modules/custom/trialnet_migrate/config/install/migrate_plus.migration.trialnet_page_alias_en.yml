@@ -1,0 +1,39 @@
+id: trialnet_page_alias_en
+label: 'TrialNet Page path aliases - English'
+migration_group: trialnet
+
+source:
+  plugin: trialnet_page_alias
+  key: migrate
+  constants:
+    node_prefix: '/node/'
+
+process:
+  destination_nid:
+    plugin: migration_lookup
+    migration: trialnet_page_en
+    source: source_nid
+    no_stub: true
+
+  path:
+    plugin: concat
+    source:
+      - constants/node_prefix
+      - '@destination_nid'
+
+  alias: alias
+
+  langcode:
+    plugin: default_value
+    default_value: en
+
+  status:
+    plugin: default_value
+    default_value: 1
+
+destination:
+  plugin: 'entity:path_alias'
+
+migration_dependencies:
+  required:
+    - trialnet_page_en
